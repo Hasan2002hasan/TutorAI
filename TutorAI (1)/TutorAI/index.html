@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TutorAI — Personalized Homework Helper</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/input.css" />
+</head>
+<body>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+
+    <div class="logo-wrap">
+      <div class="logo">Tutor<em>AI</em></div>
+      <div class="logo-tag">Personalized homework helper</div>
+    </div>
+
+    <!-- Subjects -->
+    <p class="sec-label">Subjects</p>
+    <button class="sbtn active" data-subject="Mathematics"     onclick="setSub(this)"><span class="ico">∑</span>  Mathematics</button>
+    <button class="sbtn"        data-subject="Physics"         onclick="setSub(this)"><span class="ico">⚛</span>  Physics</button>
+    <button class="sbtn"        data-subject="Chemistry"       onclick="setSub(this)"><span class="ico">⚗</span>  Chemistry</button>
+    <button class="sbtn"        data-subject="Biology"         onclick="setSub(this)"><span class="ico">🧬</span> Biology</button>
+    <button class="sbtn"        data-subject="English"         onclick="setSub(this)"><span class="ico">✍</span>  English</button>
+    <button class="sbtn"        data-subject="History"         onclick="setSub(this)"><span class="ico">📜</span> History</button>
+    <button class="sbtn"        data-subject="Computer Science" onclick="setSub(this)"><span class="ico">💻</span> Computer Science</button>
+
+    <!-- History Panel -->
+    <p class="sec-label" style="margin-top:10px;">Recent Sessions</p>
+    <div id="history-list" class="history-list">
+      <p class="hist-empty">Loading…</p>
+    </div>
+
+    <!-- User -->
+    <div class="sidebar-footer">
+      <button class="new-chat-btn" onclick="clearChat()">
+        <i class="ti ti-plus"></i> New Chat
+      </button>
+      <div class="user-row">
+        <div class="avatar">JHH</div>
+        <div class="user-name">Jihad Hasibul Hasan</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1 class="top-title">Homework Helper</h1>
+        <span class="sub-pill" id="sub-pill">Mathematics</span>
+      </div>
+      <button class="top-btn" onclick="clearChat()">
+        <i class="ti ti-refresh"></i> New chat
+      </button>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat" id="chat"></div>
+
+    <!-- Error Banner -->
+    <div class="err-wrap" id="err-wrap"></div>
+
+    <!-- Input -->
+    <div class="input-zone">
+      <div class="input-box">
+        <textarea
+          id="q-in"
+          rows="1"
+          placeholder="Ask your homework question… (Enter to send)"
+          onkeydown="handleKey(event)"
+          oninput="grow(this)"
+        ></textarea>
+        <button class="send-btn" id="send-btn" onclick="send()" aria-label="Send">
+          <i class="ti ti-send"></i>
+        </button>
+      </div>
+      <p class="hint">TutorAI explains step by step — not just answers</p>
+    </div>
+
+  </div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
